@@ -295,7 +295,8 @@ private fun ColumnScope.PasoPresencia(
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF111C3A))
     ) {
-        Column(modifier = Modifier.padding(24.dp)) {
+        // El contenido queda por encima de la barra de navegación del sistema
+        Column(modifier = Modifier.navigationBarsPadding().padding(24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = Icons.Filled.VerifiedUser,
@@ -373,7 +374,8 @@ private fun ColumnScope.PasoComponente(
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF111C3A))
     ) {
-        Column(modifier = Modifier.padding(24.dp)) {
+        // El contenido queda por encima de la barra de navegación del sistema
+        Column(modifier = Modifier.navigationBarsPadding().padding(24.dp)) {
             Button(
                 onClick = onLeerCodigo,
                 modifier = Modifier
@@ -491,6 +493,7 @@ private fun MarcoCamara(
     ) {
         if (permisoCamara) {
             VistaCamara(modifier = Modifier.fillMaxSize())
+            LineaEscaneo(modifier = Modifier.fillMaxSize())
         } else {
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
