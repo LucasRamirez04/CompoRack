@@ -1,9 +1,13 @@
 package com.duoc.comporack.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
@@ -14,9 +18,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -24,6 +30,15 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.duoc.comporack.ui.theme.AzulClaro
+import com.duoc.comporack.ui.theme.AzulPrimario
+import com.duoc.comporack.ui.theme.BordeSutil
+import com.duoc.comporack.ui.theme.FondoApp
+import com.duoc.comporack.ui.theme.FondoElevado
+import com.duoc.comporack.ui.theme.FondoTarjeta
+import com.duoc.comporack.ui.theme.FuenteMono
+import com.duoc.comporack.ui.theme.RojoError
+import com.duoc.comporack.ui.theme.TextoSecundario
 import com.duoc.comporack.R
 import com.duoc.comporack.data.SessionManager
 import com.duoc.comporack.viewmodel.PerfilViewModel
@@ -47,7 +62,7 @@ fun PerfilScreen(
     }
 
     Scaffold(
-        containerColor = Color(0xFF0A1128),
+        containerColor = FondoApp,
         bottomBar = { BarraNavegacion(navController = navController, rutaActual = "perfil") }
     ) { paddingInterno ->
         Column(
@@ -86,7 +101,9 @@ fun PerfilScreen(
             // Tarjeta con avatar, usuario y rol
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF111C3A))
+                colors = CardDefaults.cardColors(containerColor = FondoTarjeta),
+                shape = RoundedCornerShape(16.dp),
+                border = BorderStroke(1.dp, FondoElevado)
             ) {
                 Row(
                     modifier = Modifier.padding(20.dp),
@@ -95,14 +112,18 @@ fun PerfilScreen(
                     Icon(
                         imageVector = Icons.Filled.Person,
                         contentDescription = "Avatar",
-                        tint = Color(0xFF3B82F6),
-                        modifier = Modifier.size(64.dp)
+                        tint = AzulClaro,
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clip(CircleShape)
+                            .background(FondoElevado)
+                            .padding(12.dp)
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
                         Text(
                             text = "INSPECTOR CERTIFICADO",
-                            color = Color(0xFF3B82F6),
+                            color = AzulClaro,
                             fontSize = 12.sp,
                             letterSpacing = 1.2.sp
                         )
@@ -114,7 +135,7 @@ fun PerfilScreen(
                         )
                         Text(
                             text = perfil.rol,
-                            color = Color(0xFF94A3B8),
+                            color = TextoSecundario,
                             fontSize = 13.sp
                         )
                         if (perfil.cuentaActiva) {
@@ -132,7 +153,7 @@ fun PerfilScreen(
 
             // Círculo de carga mientras llega la respuesta de Xano
             if (viewModel.cargando) {
-                CircularProgressIndicator(color = Color(0xFF3B82F6))
+                CircularProgressIndicator(color = AzulClaro)
                 Spacer(modifier = Modifier.height(12.dp))
             }
 
@@ -140,7 +161,7 @@ fun PerfilScreen(
             if (viewModel.mensajeError.tieneError) {
                 Text(
                     text = viewModel.mensajeError.mensaje,
-                    color = Color(0xFFEF4444),
+                    color = RojoError,
                     fontSize = 13.sp
                 )
                 Spacer(modifier = Modifier.height(12.dp))
@@ -148,8 +169,9 @@ fun PerfilScreen(
 
             Text(
                 text = "INFORMACIÓN PROFESIONAL",
-                color = Color(0xFF64748B),
+                color = AzulClaro,
                 fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
                 letterSpacing = 1.2.sp
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -159,7 +181,7 @@ fun PerfilScreen(
             Spacer(modifier = Modifier.height(12.dp))
             CampoSoloLectura(etiqueta = "Rol", valor = perfil.rol)
             Spacer(modifier = Modifier.height(12.dp))
-            CampoSoloLectura(etiqueta = "ID Empleado", valor = perfil.idEmpleado)
+            CampoSoloLectura(etiqueta = "ID Empleado", valor = perfil.idEmpleado, fuenteValor = FuenteMono)
 
             Spacer(modifier = Modifier.height(24.dp))
 
@@ -169,7 +191,7 @@ fun PerfilScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B))
+                colors = ButtonDefaults.buttonColors(containerColor = FondoElevado)
             ) {
                 Text(
                     text = "Hacer petición para cambiar datos",
@@ -203,7 +225,7 @@ fun PerfilScreen(
             ) {
                 Text(
                     text = "Cerrar sesión",
-                    color = Color(0xFFEF4444),
+                    color = RojoError,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -214,7 +236,7 @@ fun PerfilScreen(
     if (viewModel.mostrarModal) {
         AlertDialog(
             onDismissRequest = { viewModel.cerrarModal() },
-            containerColor = Color(0xFF111C3A),
+            containerColor = FondoTarjeta,
             title = {
                 Text(text = "Solicitar cambio de datos", color = Color.White)
             },
@@ -239,14 +261,14 @@ fun PerfilScreen(
             confirmButton = {
                 Button(
                     onClick = { viewModel.enviarPeticion() },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))
+                    colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
                 ) {
                     Text("Enviar")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.cerrarModal() }) {
-                    Text("Cancelar", color = Color(0xFF94A3B8))
+                    Text("Cancelar", color = TextoSecundario)
                 }
             }
         )
@@ -255,18 +277,27 @@ fun PerfilScreen(
 
 // Campo de texto que solo muestra el dato (con candado)
 @Composable
-private fun CampoSoloLectura(etiqueta: String, valor: String) {
+private fun CampoSoloLectura(
+    etiqueta: String,
+    valor: String,
+    // Los identificadores usan la fuente monoespaciada
+    fuenteValor: FontFamily? = null
+) {
     OutlinedTextField(
         value = valor,
         onValueChange = {},
         readOnly = true,
+        textStyle = LocalTextStyle.current.copy(
+            fontFamily = fuenteValor ?: LocalTextStyle.current.fontFamily
+        ),
+        shape = RoundedCornerShape(12.dp),
         label = { Text(etiqueta) },
         singleLine = true,
         trailingIcon = {
             Icon(
                 imageVector = Icons.Filled.Lock,
                 contentDescription = "Solo lectura",
-                tint = Color(0xFF94A3B8)
+                tint = TextoSecundario
             )
         },
         modifier = Modifier.fillMaxWidth(),
@@ -279,10 +310,10 @@ private fun CampoSoloLectura(etiqueta: String, valor: String) {
 fun coloresCampo() = OutlinedTextFieldDefaults.colors(
     focusedTextColor = Color.White,
     unfocusedTextColor = Color.White,
-    focusedBorderColor = Color(0xFF3B82F6),
-    unfocusedBorderColor = Color(0xFF334155),
-    focusedLabelColor = Color(0xFF3B82F6),
-    unfocusedLabelColor = Color(0xFF94A3B8),
+    focusedBorderColor = AzulClaro,
+    unfocusedBorderColor = BordeSutil,
+    focusedLabelColor = AzulClaro,
+    unfocusedLabelColor = TextoSecundario,
     cursorColor = Color.White,
     errorTextColor = Color.White
 )

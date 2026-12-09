@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -30,6 +31,14 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.duoc.comporack.ui.theme.AzulClaro
+import com.duoc.comporack.ui.theme.AzulPrimario
+import com.duoc.comporack.ui.theme.BordeSutil
+import com.duoc.comporack.ui.theme.FondoApp
+import com.duoc.comporack.ui.theme.FondoElevado
+import com.duoc.comporack.ui.theme.FondoTarjeta
+import com.duoc.comporack.ui.theme.FuenteMono
+import com.duoc.comporack.ui.theme.TextoSecundario
 import com.duoc.comporack.viewmodel.NuevoRegistroViewModel
 import com.duoc.comporack.data.NotificacionHelper
 
@@ -88,7 +97,7 @@ fun NuevoRegistroScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0A1128))
+            .background(FondoApp)
             .statusBarsPadding()
     ) {
         if (viewModel.paso == 1) {
@@ -129,7 +138,7 @@ fun NuevoRegistroScreen(
     if (componente != null) {
         AlertDialog(
             onDismissRequest = { viewModel.descartarComponente() },
-            containerColor = Color(0xFF111C3A),
+            containerColor = FondoTarjeta,
             title = {
                 Text(
                     text = "✔ COMPONENTE DETECTADO",
@@ -142,7 +151,7 @@ fun NuevoRegistroScreen(
                 Column {
                     Text(
                         text = componente.categoria,
-                        color = Color(0xFF3B82F6),
+                        color = AzulClaro,
                         fontSize = 12.sp,
                         letterSpacing = 1.2.sp
                     )
@@ -154,7 +163,8 @@ fun NuevoRegistroScreen(
                     )
                     Text(
                         text = "S/N: ${componente.num_serie}",
-                        color = Color(0xFF94A3B8),
+                        fontFamily = FuenteMono,
+                        color = TextoSecundario,
                         fontSize = 13.sp
                     )
                 }
@@ -162,14 +172,14 @@ fun NuevoRegistroScreen(
             confirmButton = {
                 Button(
                     onClick = { viewModel.confirmarComponente() },
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))
+                    colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
                 ) {
                     Text("Confirmar Componente")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.descartarComponente() }) {
-                    Text("Descartar", color = Color(0xFF94A3B8))
+                    Text("Descartar", color = TextoSecundario)
                 }
             }
         )
@@ -179,7 +189,7 @@ fun NuevoRegistroScreen(
     if (viewModel.mostrarManual) {
         AlertDialog(
             onDismissRequest = { viewModel.cerrarManual() },
-            containerColor = Color(0xFF111C3A),
+            containerColor = FondoTarjeta,
             title = {
                 Text(text = "Ingresar código manualmente", color = Color.White)
             },
@@ -206,14 +216,14 @@ fun NuevoRegistroScreen(
                 Button(
                     onClick = { viewModel.enviarCodigoManual() },
                     enabled = !viewModel.cargando,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))
+                    colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
                 ) {
                     Text(if (viewModel.cargando) "Validando..." else "Validar")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.cerrarManual() }) {
-                    Text("Cancelar", color = Color(0xFF94A3B8))
+                    Text("Cancelar", color = TextoSecundario)
                 }
             }
         )
@@ -223,7 +233,7 @@ fun NuevoRegistroScreen(
     if (viewModel.mostrarFinalizar) {
         AlertDialog(
             onDismissRequest = { viewModel.cerrarFinalizar() },
-            containerColor = Color(0xFF111C3A),
+            containerColor = FondoTarjeta,
             title = {
                 Text(text = "Finalizar registro", color = Color.White)
             },
@@ -231,7 +241,7 @@ fun NuevoRegistroScreen(
                 Column {
                     Text(
                         text = "Has confirmado ${viewModel.cantidadConfirmados} de ${viewModel.totalEsperado} componentes. ¿Deseas finalizar el registro?",
-                        color = Color(0xFF94A3B8)
+                        color = TextoSecundario
                     )
                     // Error del PATCH (sin conexion o del servidor)
                     if (viewModel.errorFinalizar.tieneError) {
@@ -256,14 +266,14 @@ fun NuevoRegistroScreen(
                         }
                     },
                     enabled = !viewModel.cargando,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))
+                    colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
                 ) {
                     Text(if (viewModel.cargando) "Guardando..." else "Finalizar")
                 }
             },
             dismissButton = {
                 TextButton(onClick = { viewModel.cerrarFinalizar() }) {
-                    Text("Seguir escaneando", color = Color(0xFF94A3B8))
+                    Text("Seguir escaneando", color = TextoSecundario)
                 }
             }
         )
@@ -293,7 +303,8 @@ private fun ColumnScope.PasoPresencia(
             .fillMaxWidth()
             .padding(top = 16.dp),
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF111C3A))
+        colors = CardDefaults.cardColors(containerColor = FondoTarjeta),
+        border = BorderStroke(1.dp, FondoElevado)
     ) {
         // El contenido queda por encima de la barra de navegación del sistema
         Column(modifier = Modifier.navigationBarsPadding().padding(24.dp)) {
@@ -301,7 +312,7 @@ private fun ColumnScope.PasoPresencia(
                 Icon(
                     imageVector = Icons.Filled.VerifiedUser,
                     contentDescription = "Validación",
-                    tint = Color(0xFF3B82F6),
+                    tint = AzulClaro,
                     modifier = Modifier.size(32.dp)
                 )
                 Spacer(modifier = Modifier.width(12.dp))
@@ -326,7 +337,7 @@ private fun ColumnScope.PasoPresencia(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))
+                colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
             ) {
                 Text(
                     text = "Simular lectura QR del rack",
@@ -372,7 +383,8 @@ private fun ColumnScope.PasoComponente(
             .fillMaxWidth()
             .padding(top = 16.dp),
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF111C3A))
+        colors = CardDefaults.cardColors(containerColor = FondoTarjeta),
+        border = BorderStroke(1.dp, FondoElevado)
     ) {
         // El contenido queda por encima de la barra de navegación del sistema
         Column(modifier = Modifier.navigationBarsPadding().padding(24.dp)) {
@@ -381,7 +393,7 @@ private fun ColumnScope.PasoComponente(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))
+                colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
             ) {
                 Text(
                     text = "Simular lectura de código de barras",
@@ -405,7 +417,7 @@ private fun ColumnScope.PasoComponente(
             ) {
                 Text(
                     text = "¿Fallo de lectura? Ingresar código manualmente",
-                    color = Color(0xFF3B82F6),
+                    color = AzulClaro,
                     fontSize = 13.sp
                 )
             }
@@ -442,7 +454,7 @@ private fun ColumnScope.PasoComponente(
                 }
                 Button(
                     onClick = onFinalizar,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1E293B))
+                    colors = ButtonDefaults.buttonColors(containerColor = FondoElevado)
                 ) {
                     Text(
                         text = "Finalizar Registro",
@@ -465,12 +477,12 @@ private fun InstruccionCamara(texto: String) {
         Icon(
             imageVector = Icons.Filled.QrCodeScanner,
             contentDescription = "Escáner",
-            tint = Color(0xFF3B82F6)
+            tint = AzulClaro
         )
         Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = texto,
-            color = Color(0xFF94A3B8),
+            color = TextoSecundario,
             fontSize = 14.sp
         )
     }
@@ -488,7 +500,7 @@ private fun MarcoCamara(
             .fillMaxWidth()
             .padding(horizontal = 24.dp)
             .clip(RoundedCornerShape(16.dp))
-            .border(2.dp, Color(0xFF3B82F6), RoundedCornerShape(16.dp)),
+            .border(2.dp, AzulClaro, RoundedCornerShape(16.dp)),
         contentAlignment = Alignment.Center
     ) {
         if (permisoCamara) {
@@ -501,13 +513,13 @@ private fun MarcoCamara(
             ) {
                 Text(
                     text = "Se necesita permiso de cámara para escanear",
-                    color = Color(0xFF94A3B8),
+                    color = TextoSecundario,
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Button(
                     onClick = onPedirPermiso,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))
+                    colors = ButtonDefaults.buttonColors(containerColor = AzulPrimario)
                 ) {
                     Text("Permitir cámara")
                 }
@@ -562,7 +574,7 @@ private fun IndicadorPaso(pasoActual: Int, titulo: String) {
             modifier = Modifier
                 .width(24.dp)
                 .height(2.dp)
-                .background(Color(0xFF334155))
+                .background(BordeSutil)
         )
         CirculoPaso(numero = 2, activo = pasoActual >= 2)
         Spacer(modifier = Modifier.width(12.dp))
@@ -588,7 +600,7 @@ private fun CirculoPaso(numero: Int, activo: Boolean) {
         modifier = Modifier
             .size(28.dp)
             .clip(CircleShape)
-            .background(if (activo) Color(0xFF2563EB) else Color(0xFF1E293B)),
+            .background(if (activo) AzulPrimario else FondoElevado),
         contentAlignment = Alignment.Center
     ) {
         Text(text = "$numero", color = Color.White, fontSize = 12.sp)
