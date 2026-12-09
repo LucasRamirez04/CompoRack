@@ -83,30 +83,12 @@ fun RackScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             when {
-                state.cargando -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = Color(0xFF3B82F6))
-                    }
-                }
+                state.cargando -> EsqueletoRacks()
 
-                state.error != null -> {
-                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = state.error,
-                                color = Color(0xFFEF4444),
-                                fontSize = 14.sp
-                            )
-                            Spacer(modifier = Modifier.height(12.dp))
-                            Button(
-                                onClick = { viewModel.cargarRacks() },
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2563EB))
-                            ) {
-                                Text("Reintentar", color = Color.White)
-                            }
-                        }
-                    }
-                }
+                state.error != null -> ErrorRacks(
+                    detalleError = state.error,
+                    onReintentar = { viewModel.cargarRacks() }
+                )
 
                 else -> {
                     // Pasado el tiempo de la animación, las tarjetas nuevas aparecen sin efecto
