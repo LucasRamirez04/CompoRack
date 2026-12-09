@@ -102,7 +102,7 @@ fun LoginScreen(
             lineHeight = 34.sp,
         )
         Text(
-            text = "Inicia Sesion Con Tus Credenciales Institucionales",
+            text = "Inicia sesión con tus credenciales institucionales",
             style = MaterialTheme.typography.bodyMedium,
             color = Color(0xFF94A3B8),
             fontWeight = FontWeight.Bold,
@@ -217,7 +217,7 @@ fun LoginScreen(
                 )
             } else {
                 Text(
-                    text = "Iniciar Sesion",
+                    text = "Iniciar sesión",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
