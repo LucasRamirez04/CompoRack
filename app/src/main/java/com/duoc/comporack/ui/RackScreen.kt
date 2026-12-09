@@ -31,6 +31,7 @@ import androidx.navigation.NavController
 import com.duoc.comporack.R
 import com.duoc.comporack.model.Racks
 import com.duoc.comporack.viewmodel.RackViewModel
+import com.duoc.comporack.ui.theme.FuenteMono
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -348,7 +349,8 @@ fun TarjetaRack(rack: Racks, onClick: () -> Unit) {
                         text = "RACK-${rack.id}",
                         color = Color.White,
                         fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        fontFamily = FuenteMono
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Surface(
