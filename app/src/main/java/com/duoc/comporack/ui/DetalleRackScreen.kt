@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.duoc.comporack.model.Racks
+import com.duoc.comporack.ui.theme.FuenteMono
 import com.duoc.comporack.viewmodel.DetalleRackViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -380,7 +381,7 @@ fun TarjetaInformativa(
                 Box(modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)).background(iconoFondoColor), contentAlignment = Alignment.Center) {
                     Icon(icono, contentDescription = null, tint = iconoIconoColor, modifier = Modifier.size(18.dp))
                 }
-                Text(badge, color = badgeColor, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(badge, color = badgeColor, fontSize = 10.sp, fontWeight = FontWeight.Bold, fontFamily = FuenteMono)
             }
             Column {
                 Row(verticalAlignment = Alignment.Bottom) {
