@@ -23,6 +23,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.duoc.comporack.data.SessionManager
 import com.duoc.comporack.model.EstadoRevision
+import com.duoc.comporack.ui.theme.FuenteMono
 import com.duoc.comporack.viewmodel.ResumenViewModel
 
 @Composable
@@ -178,7 +179,8 @@ fun ResumenScreen(
                             Text(
                                 text = "${componente.categoria} • ID: ${componente.id}",
                                 color = Color(0xFF94A3B8),
-                                fontSize = 11.sp
+                                fontSize = 11.sp,
+                                fontFamily = FuenteMono
                             )
                         }
 
