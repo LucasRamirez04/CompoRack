@@ -1,15 +1,15 @@
 package com.duoc.comporack.ui
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FilterList
@@ -18,10 +18,17 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -32,6 +39,7 @@ import com.duoc.comporack.R
 import com.duoc.comporack.model.Racks
 import com.duoc.comporack.viewmodel.RackViewModel
 import com.duoc.comporack.ui.theme.FuenteMono
+import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -43,6 +51,9 @@ fun RackScreen(
     viewModel: RackViewModel = viewModel()
 ) {
     val state = viewModel.uiState
+
+    // Recuerda si la entrada ya se mostró, para no repetirla al volver desde otra pantalla
+    var entradaYaMostrada by rememberSaveable { mutableStateOf(false) }
 
     Scaffold(
         bottomBar = { BarraNavegacion(navController = navController, rutaActual = "racks") },
@@ -98,14 +109,20 @@ fun RackScreen(
                 }
 
                 else -> {
+                    // Pasado el tiempo de la animación, las tarjetas nuevas aparecen sin efecto
+                    LaunchedEffect(Unit) {
+                        delay(1000)
+                        entradaYaMostrada = true
+                    }
+
                     LazyColumn(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.fillMaxSize()
                     ) {
-                        items(state.racks, key = { it.id }) { rack ->
-                            AnimatedVisibility(
-                                visible = true,
-                                enter = fadeIn() + slideInVertically(initialOffsetY = { 40 })
+                        itemsIndexed(state.racks, key = { _, rack -> rack.id }) { posicion, rack ->
+                            AparicionEscalonada(
+                                posicion = posicion,
+                                debeAnimar = !entradaYaMostrada
                             ) {
                                 TarjetaRack(
                                     rack = rack,
@@ -153,6 +170,39 @@ fun RackScreen(
                 }
             }
         }
+    }
+}
+
+// Hace aparecer cada tarjeta subiendo y desvaneciéndose, una después de otra.
+// Usa graphicsLayer para que la tarjeta ocupe su espacio desde el inicio y la lista no salte.
+@Composable
+private fun AparicionEscalonada(
+    posicion: Int,
+    debeAnimar: Boolean,
+    contenido: @Composable () -> Unit
+) {
+    // 0f es invisible y desplazada; 1f es su estado final
+    val progresoEntrada = remember { Animatable(if (debeAnimar) 0f else 1f) }
+
+    LaunchedEffect(Unit) {
+        progresoEntrada.animateTo(
+            targetValue = 1f,
+            animationSpec = tween(
+                durationMillis = 400,
+                // Se limita el retraso para que las últimas tarjetas no tarden demasiado
+                delayMillis = posicion.coerceAtMost(6) * 90,
+                easing = FastOutSlowInEasing
+            )
+        )
+    }
+
+    Box(
+        modifier = Modifier.graphicsLayer {
+            alpha = progresoEntrada.value
+            translationY = (1f - progresoEntrada.value) * 40.dp.toPx()
+        }
+    ) {
+        contenido()
     }
 }
 
