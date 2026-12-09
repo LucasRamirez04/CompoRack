@@ -2,7 +2,7 @@
 <!-- Logo con margen para que la máscara circular del splash no lo recorte -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/compo_rack_logo"
-    android:insetLeft="72dp"
-    android:insetTop="72dp"
-    android:insetRight="72dp"
-    android:insetBottom="72dp" />
+    android:insetLeft="40dp"
+    android:insetTop="40dp"
+    android:insetRight="40dp"
+    android:insetBottom="40dp" />
