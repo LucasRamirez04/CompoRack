@@ -5,6 +5,8 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -19,23 +21,35 @@ fun VistaCamara(modifier: Modifier = Modifier) {
     // La Activity es la dueña del ciclo de vida de la cámara
     val lifecycleOwner = context as LifecycleOwner
 
+    val vistaPreviaCamara = remember { Preview.Builder().build() }
+    val proveedorFuturo = remember { ProcessCameraProvider.getInstance(context) }
+
+    // Al salir de la pantalla se apaga la cámara
+    DisposableEffect(Unit) {
+        onDispose {
+            if (proveedorFuturo.isDone) {
+                proveedorFuturo.get().unbind(vistaPreviaCamara)
+            }
+        }
+    }
+
     AndroidView(
         modifier = modifier,
         factory = { contexto ->
             val vistaPrevia = PreviewView(contexto)
-            val proveedorFuturo = ProcessCameraProvider.getInstance(contexto)
+            // Modo compatible: la imagen de la cámara acompaña las transiciones
+            vistaPrevia.implementationMode = PreviewView.ImplementationMode.COMPATIBLE
 
             proveedorFuturo.addListener({
                 val proveedor = proveedorFuturo.get()
-                val previa = Preview.Builder().build()
-                previa.setSurfaceProvider(vistaPrevia.surfaceProvider)
+                vistaPreviaCamara.setSurfaceProvider(vistaPrevia.surfaceProvider)
 
                 // Se libera cualquier uso anterior y se conecta la cámara trasera
                 proveedor.unbindAll()
                 proveedor.bindToLifecycle(
                     lifecycleOwner,
                     CameraSelector.DEFAULT_BACK_CAMERA,
-                    previa
+                    vistaPreviaCamara
                 )
             }, ContextCompat.getMainExecutor(contexto))
 
